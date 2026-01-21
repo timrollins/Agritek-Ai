@@ -1,38 +1,1328 @@
-.App {
-  text-align: center;
+/* App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #f5f7fa;
+  color: #333;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Container for centering content */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Section divider for clear visual separation */
+.section {
+  padding: 2rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+/* Header Styles */
+.header {
+  background: linear-gradient(135deg, #2e7d32 0%, #388e3c 100%);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.logout-btn {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Main Content Layout */
+.main-content {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 220px;
+  background: white;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu {
+  list-style: none;
+  padding: 1rem 0;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.menu-item:hover {
+  background: #f5f7fa;
+  color: #2e7d32;
+}
+
+.menu-item.active {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-right: 3px solid #2e7d32;
+}
+
+.menu-icon {
+  margin-right: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid #e0e0e0;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.location-info {
+  margin-bottom: 0.5rem;
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Card Styles */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Dashboard Styles */
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.dashboard-header h2 {
+  color: #2e7d32;
+  margin-bottom: 1rem;
+}
+
+.location-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 400px;
+}
+
+.location-form input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.location-form button {
+  padding: 0.75rem 1.5rem;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.location-form button:hover {
+  background: #1b5e20;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.weather-info {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.temp {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.condition {
+  font-size: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.rain-chance {
+  color: #666;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.action-btn:hover {
+  background: #2e7d32;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Plant List Styles */
+.plant-list {
+  margin-top: 1rem;
 }
 
-@keyframes App-logo-spin {
+.plant-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.plant-item:hover {
+  background: #f5f7fa;
+}
+
+.plant-icon {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+.plant-details {
+  flex: 1;
+}
+
+.plant-details small {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+/* Task List Styles */
+.task-list {
+  margin-top: 1rem;
+}
+
+.task-item {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item.priority-high {
+  background: #ffebee;
+  border-left: 4px solid #f44336;
+}
+
+.task-item.priority-medium {
+  background: #fff3e0;
+  border-left: 4px solid #ff9800;
+}
+
+.task-item.priority-low {
+  background: #e8f5e9;
+  border-left: 4px solid #4caf50;
+}
+
+.task-date {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+/* Tips List */
+.tips-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.tips-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.tips-list li:before {
+  content: "✓";
+  color: #2e7d32;
+  margin-right: 0.5rem;
+}
+
+/* Plant Guide Styles */
+.plant-guide {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.guide-header {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-left: 4px solid #2e7d32;
+}
+
+.guide-header h2 {
+  color: #2e7d32;
+  margin-bottom: 0.5rem;
+}
+
+.search-filters {
+  margin-top: 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-btn.active {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+.filter-btn:hover:not(.active) {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+/* Plant Grid */
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.plant-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.plant-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.plant-card-icon {
+  font-size: 2rem;
+}
+
+.plant-type-badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+}
+
+.plant-card h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.plant-card-details p {
+  margin-bottom: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.view-details-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f5f7fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #2e7d32;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.view-details-btn:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+/* Selected Plant Detail */
+.selected-plant-detail {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 1400px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-top: 4px solid #2e7d32;
+}
+
+.selected-plant-detail h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: #2e7d32;
+}
+
+.plant-icon-large {
+  font-size: 2.5rem;
+}
+
+.plant-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.detail-card {
+  background: #f5f7fa;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #2e7d32;
+}
+
+.detail-card h4 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.local-tips {
+  background: #e8f5e9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+
+.local-tips h4 {
+  color: #2e7d32;
+  margin-bottom: 0.5rem;
+}
+
+.close-detail {
+  padding: 0.75rem 1.5rem;
+  background: #f5f7fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close-detail:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+/* Login Styles */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  padding: 2rem;
+}
+
+.login-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-header h1 {
+  color: #2e7d32;
+  margin-bottom: 0.5rem;
+}
+
+.login-header p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+.farm-size-options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.farm-size-label {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.farm-size-label:hover {
+  border-color: #2e7d32;
+}
+
+.farm-size-label input {
+  display: none;
+}
+
+.farm-size-label input:checked + span {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-btn:hover {
+  background: #1b5e20;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: #666;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #2e7d32;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 0.5rem;
+}
+
+.demo-info {
+  font-size: 0.875rem;
+  color: #999;
+  margin-top: 1rem;
+}
+
+.login-features {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-left: 2rem;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.login-features h3 {
+  color: #2e7d32;
+  margin-bottom: 1rem;
+}
+
+.login-features ul {
+  list-style: none;
+}
+
+.login-features li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Schedule Styles */
+.schedule {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-left: 4px solid #2e7d32;
+}
+
+.timeframe-selector {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.timeframe-btn {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.timeframe-btn.active {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+.timeframe-btn:hover:not(.active) {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.schedule-content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+}
+
+.weekly-schedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.day-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.day-header h4 {
+  color: #333;
+}
+
+.weather-icon {
+  font-size: 1.5rem;
+}
+
+.task-list {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.task-list input {
+  margin-right: 0.5rem;
+}
+
+.add-task-btn {
+  width: 100%;
+  padding: 0.5rem;
+  background: #f5f7fa;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-task-btn:hover {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.monthly-schedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.week-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.focus-area {
+  color: #666;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.task-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  margin: 0.5rem 0;
+}
+
+.count {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.view-week-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: #f5f7fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.view-week-btn:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+/* Schedule Sidebar */
+.schedule-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.harvest-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: #f5f7fa;
+}
+
+.harvest-item.ready {
+  background: #e8f5e9;
+  border-left: 4px solid #2e7d32;
+}
+
+.harvest-crop small {
+  display: block;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.harvest-time {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.quick-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quick-add-form input,
+.quick-add-form select {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.add-btn {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-btn:hover {
+  background: #1b5e20;
+}
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+.stat {
+  padding: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+/* Weather Page Styles */
+.weather-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.weather-header {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-left: 4px solid #2196f3;
+}
+
+.location-display {
+  color: #666;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.forecast-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.forecast-btn {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.forecast-btn.active {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+.forecast-btn:hover:not(.active) {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+/* Current Weather */
+.current-weather {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.current-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.temp-display {
+  text-align: center;
+}
+
+.current-temp {
+  font-size: 4rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.feels-like {
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+.current-condition {
+  text-align: center;
+}
+
+.condition-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.condition-text {
+  font-size: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.current-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  background: rgba(255,255,255,0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-bottom: 0.25rem;
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Forecast Grid */
+.weather-forecast {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-left: 4px solid #2196f3;
+}
+
+.weather-forecast h3 {
+  color: #2e7d32;
+  margin-bottom: 1rem;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.forecast-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+}
+
+.forecast-day {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.forecast-icon {
+  font-size: 2rem;
+  margin: 0.5rem 0;
+}
+
+.forecast-temp {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.high {
+  color: #f44336;
+  font-weight: 600;
+}
+
+.low {
+  color: #2196f3;
+  font-weight: 600;
+}
+
+.forecast-rain {
+  color: #2196f3;
+  margin: 0.5rem 0;
+}
+
+.forecast-advice {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #eee;
+}
+
+/* Farming Recommendations */
+.farming-recommendations {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-left: 4px solid #2e7d32;
+}
+
+.farming-recommendations h3 {
+  color: #2e7d32;
+  margin-bottom: 1rem;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.recommendation-card {
+  background: #e8f5e9;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-left: 4px solid #2e7d32;
+}
+
+.rec-condition {
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 0.5rem;
+}
+
+.rec-advice {
+  color: #333;
+  line-height: 1.5;
+}
+
+.weather-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #fff3e0;
+  border: 2px solid #ff9800;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.alert-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.alert-content strong {
+  color: #333;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.alert-content p {
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Irrigation Schedule */
+.irrigation-schedule {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-left: 4px solid #2196f3;
+}
+
+.irrigation-schedule h3 {
+  color: #2e7d32;
+  margin-bottom: 1.5rem;
+}
+
+.irrigation-card {
+  background: #f5f7fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.irrigation-day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.irrigation-day:last-child {
+  margin-bottom: 0;
+}
+
+.irrigation-status {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.irrigation-tip {
+  color: #666;
+  font-style: italic;
+  padding: 1rem;
+  background: #e8f5e9;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .menu {
+    display: flex;
+    overflow-x: auto;
+    padding: 0;
+  }
+  
+  .menu-item {
+    flex-shrink: 0;
+    padding: 1rem;
+  }
+  
+  .sidebar-footer {
+    display: none;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .plant-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .schedule-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .login-container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .login-features {
+    margin-left: 0;
+    margin-top: 2rem;
+    max-width: 100%;
+  }
+  
+  .current-main {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .forecast-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.card, .plant-card, .day-card, .forecast-card {
+  animation: fadeIn 0.5s ease-out;
 }
