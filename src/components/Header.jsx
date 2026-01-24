@@ -1,5 +1,6 @@
 // components/Header.js
 import React from 'react';
+import '../styles/Header.css';
 
 function Header({ onLogout }) {
   return (

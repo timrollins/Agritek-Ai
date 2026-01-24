@@ -1,5 +1,6 @@
 // components/Dashboard.js
 import React, { useState } from 'react';
+import '../styles/Dashboard.css';
 
 function Dashboard({ userLocation, onLocationUpdate, onSelectPlant }) {
   const [locationInput, setLocationInput] = useState('Kampala');

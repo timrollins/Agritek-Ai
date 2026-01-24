@@ -1,10 +1,12 @@
 // components/Sidebar.js
 import React from 'react';
+import '../styles/Sidebar.css';
 
 function Sidebar({ currentPage, onPageChange }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '🏠' },
     { id: 'plant-guide', label: 'Plant Guide', icon: '🌿' },
+    { id: 'crop-identifier', label: 'Crop Identifier', icon: '🌾' },
     { id: 'schedule', label: 'My Schedule', icon: '📅' },
     { id: 'weather', label: 'Weather', icon: '☀️' },
   ];
@@ -28,7 +30,7 @@ function Sidebar({ currentPage, onPageChange }) {
         <p className="location-info">
           📍 Central Uganda
         </p>
-        <p className="version">v1.0 - Hackathon</p>
+        <p className="version">Agritek-Ai</p>
       </div>
     </nav>
   );

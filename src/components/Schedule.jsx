@@ -1,5 +1,6 @@
 // components/Schedule.js
 import React, { useState } from 'react';
+import '../styles/Schedule.css';
 
 function Schedule({ userLocation }) {
   const [timeframe, setTimeframe] = useState('week');

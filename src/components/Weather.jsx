@@ -1,5 +1,6 @@
 // components/Weather.js
 import React, { useState } from 'react';
+import '../styles/Weather.css';
 
 function Weather({ userLocation }) {
   const [forecastDays, setForecastDays] = useState(3);

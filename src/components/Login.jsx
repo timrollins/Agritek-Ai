@@ -1,5 +1,6 @@
 // components/Login.js
 import React, { useState } from 'react';
+import '../styles/Login.css';
 
 function Login({ onLogin }) {
   const [isRegistering, setIsRegistering] = useState(false);
@@ -29,7 +30,7 @@ function Login({ onLogin }) {
     <div className="login-container">
       <div className="login-card">
         <div className="login-header">
-          <h1>🌱 AgriSmart Uganda</h1>
+          <h1>🌱 Agritek-ai</h1>
           <p>AI-Powered Agricultural Assistant for Small-Scale Farmers</p>
         </div>
 

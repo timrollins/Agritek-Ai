@@ -1,10 +1,11 @@
 // App.jsx
 import React, { useState } from 'react';
-import './App.css';
+import './styles/Global.css';
 import Dashboard from './components/Dashboard.jsx';
 import PlantGuide from './components/PlantGuide.jsx';
 import Schedule from './components/Schedule.jsx';
 import Weather from './components/Weather.jsx';
+import CropIdentifier from './components/CropIdentifier.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Header from './components/Header.jsx';
 import Login from './components/Login.jsx';
@@ -40,6 +41,8 @@ function App() {
           onSelectPlant={setSelectedPlant}
           selectedPlant={selectedPlant}
         />;
+      case 'crop-identifier':
+        return <CropIdentifier />;
       case 'schedule':
         return <Schedule userLocation={userLocation} />;
       case 'weather':
