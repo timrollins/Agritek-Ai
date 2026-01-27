@@ -1,11 +1,49 @@
 // components/Weather.js
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../styles/Weather.css';
+import { getWeatherDataByLocation, getUserLocation } from '../api/weatherApi';
 
 function Weather({ userLocation }) {
   const [forecastDays, setForecastDays] = useState(3);
+  const [weatherData, setWeatherData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [userCoords, setUserCoords] = useState(null);
 
-  const currentWeather = {
+  // Fetch weather on component mount
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        setLoading(true);
+        // Get user's current location
+        const location = await getUserLocation();
+        setUserCoords(location);
+        
+        // Fetch weather for that location
+        const data = await getWeatherDataByLocation(location.latitude, location.longitude);
+        setWeatherData(data);
+        setError(null);
+      } catch (err) {
+        setError(err.message);
+        console.error('Error fetching weather:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchWeather();
+  }, []);
+
+  const currentWeather = weatherData ? {
+    temp: Math.round(weatherData.main.temp),
+    feelsLike: Math.round(weatherData.main.feels_like),
+    condition: weatherData.weather[0].main,
+    humidity: weatherData.main.humidity,
+    rainfall: `${weatherData.clouds.all}% cloud cover`,
+    wind: `${Math.round(weatherData.wind.speed)} km/h`,
+    sunrise: new Date(weatherData.sys.sunrise * 1000).toLocaleTimeString(),
+    sunset: new Date(weatherData.sys.sunset * 1000).toLocaleTimeString()
+  } : {
     temp: 26,
     feelsLike: 28,
     condition: 'Partly Cloudy',
@@ -35,10 +73,14 @@ function Weather({ userLocation }) {
 
   return (
     <div className="weather-page">
+      {loading && <p>Loading weather data...</p>}
+      {error && <p style={{color: 'red'}}>Error: {error}</p>}
+      {!loading && !error && (
+      <div>
       <div className="weather-header">
         <h2>Weather & Farming Conditions</h2>
         <p className="location-display">
-          📍 Central Uganda • Lat: {userLocation.lat.toFixed(4)}, Lng: {userLocation.lng.toFixed(4)}
+          📍 {weatherData?.name || 'Your Location'} • Lat: {userCoords?.latitude.toFixed(4)}, Lng: {userCoords?.longitude.toFixed(4)}
         </p>
         
         <div className="forecast-toggle">
@@ -157,6 +199,8 @@ function Weather({ userLocation }) {
           </p>
         </div>
       </div>
+      </div>
+      )}
     </div>
   );
 }
