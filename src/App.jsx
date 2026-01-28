@@ -9,6 +9,7 @@ import CropIdentifier from './components/CropIdentifier.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Header from './components/Header.jsx';
 import Login from './components/Login.jsx';
+import WeatherTest from './components/WeatherTest.jsx';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
@@ -62,6 +63,7 @@ function App() {
 
   return (
     <div className="app">
+      <WeatherTest />
       <Header onLogout={handleLogout} />
       <div className="main-content">
         <Sidebar currentPage={currentPage} onPageChange={setCurrentPage} />
