@@ -1,0 +1,109 @@
+{
+  "weatherStress": {
+    "toohot": {
+      "threshold": "> 35°C",
+      "description": "Extreme heat stress",
+      "impacts_all": [
+        "Slow growth or stunting",
+        "Leaf scorch and wilting",
+        "Reduced photosynthesis",
+        "Flower/fruit drop"
+      ],
+      "urgent_actions": [
+        "Provide shade cloth or companion planting",
+        "Increase watering frequency (morning and evening)",
+        "Apply foliar spray to cool plant (early morning)",
+        "Mulch heavily to cool soil",
+        "Prune to reduce leaf area temporarily"
+      ]
+    },
+    "toocold": {
+      "threshold": "< 10°C",
+      "description": "Frost or cold damage risk",
+      "impacts_all": [
+        "Stunted growth",
+        "Purple/reddish discoloration",
+        "Leaf damage or death",
+        "Poor fruit set"
+      ],
+      "urgent_actions": [
+        "Cover plants with frost cloth at night",
+        "Use row covers or cold frames",
+        "Water soil before frost (moist soil retains heat)",
+        "Move potted plants indoors",
+        "Stop pruning and avoid fertilizing"
+      ]
+    },
+    "toorainy": {
+      "threshold": "> 30mm rain in 3 days OR continuous 7+ days wet",
+      "description": "Excess moisture and flooding risk",
+      "impacts_all": [
+        "Root rot and fungal diseases",
+        "Poor drainage causing plant death",
+        "Nutrient leaching from soil",
+        "Oxygen depletion in roots"
+      ],
+      "urgent_actions": [
+        "Improve drainage immediately (create channels)",
+        "Do not water; let soil dry slightly",
+        "Reduce nitrogen to lower disease pressure",
+        "Apply fungicide preventively (copper, sulfur)",
+        "Prune to improve air circulation",
+        "Consider transplanting if waterlogged"
+      ]
+    },
+    "toosunny": {
+      "threshold": "> 12 hours direct sun daily in extreme heat",
+      "description": "Intense UV and heat stress",
+      "impacts_all": [
+        "Leaf bleaching and sunscald",
+        "Flower/fruit color fade",
+        "Rapid water loss and stress",
+        "Bark/stem damage"
+      ],
+      "urgent_actions": [
+        "Deploy 30-50% shade cloth",
+        "Mulch to reduce soil heat",
+        "Increase watering 2-3x daily if very hot",
+        "Prune lower branches to reduce stress",
+        "Provide afternoon shade from structures"
+      ]
+    },
+    "toودرy": {
+      "threshold": "< 5 days without rain, low humidity < 30%",
+      "description": "Drought stress and water deficit",
+      "impacts_all": [
+        "Wilting and leaf drop",
+        "Reduced growth and flowering",
+        "Pest pressure increases",
+        "Nutrient uptake problems"
+      ],
+      "urgent_actions": [
+        "Deep watering 2-3x per week",
+        "Mulch heavily (4-6 inches)",
+        "Reduce fertilizer applications",
+        "Prune lightly to reduce transpiration",
+        "Mist foliage in early morning",
+        "Add soil moisture retainer if available"
+      ]
+    },
+    "towindy": {
+      "threshold": "> 25 km/h sustained wind",
+      "description": "Physical damage and water loss",
+      "impacts_all": [
+        "Leaf tearing and branch breakage",
+        "Increased transpiration (drying)",
+        "Flowers/fruit blown off",
+        "Uprooting in severe cases"
+      ],
+      "urgent_actions": [
+        "Stake or support plants securely",
+        "Create windbreaks (fencing, hedges)",
+        "Prune excess branches to reduce wind sail",
+        "Increase watering to offset transpiration",
+        "Apply anti-transpirant spray",
+        "Move potted plants to shelter"
+      ]
+    }
+  }
+}

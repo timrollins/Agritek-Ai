@@ -1,0 +1,121 @@
+{
+  "beans": [
+    {
+      "name": "Anthracnose",
+      "symptoms": ["Brown spots on leaves", "Dark lesions on pods", "Purple centers with brown rings"],
+      "causes": "Fungal disease, wet conditions",
+      "treatment": [
+        "Remove infected leaves and pods",
+        "Improve airflow and reduce humidity",
+        "Apply fungicide (copper or mancozeb)",
+        "Avoid overhead watering",
+        "Space plants properly"
+      ],
+      "prevention": ["Certified seed", "Crop rotation", "Avoid wet foliage"]
+    },
+    {
+      "name": "Root Rot",
+      "symptoms": ["Wilting despite moist soil", "Yellow leaves", "Soft/dark roots"],
+      "causes": "Poor drainage, overwatering, fungal pathogen",
+      "treatment": [
+        "Improve drainage immediately",
+        "Reduce watering frequency",
+        "Apply fungicide to soil",
+        "Consider transplanting to drier location"
+      ],
+      "prevention": ["Well-draining soil", "Proper irrigation scheduling", "Avoid waterlogging"]
+    },
+    {
+      "name": "Bean Fly",
+      "symptoms": ["Zigzag tunnel patterns on leaves", "Wilting seedlings", "Stunted growth"],
+      "causes": "Insect pest",
+      "treatment": [
+        "Remove affected leaves",
+        "Use neem oil spray",
+        "Apply insecticidal soap",
+        "Remove and destroy infested plants if severe",
+        "Introduce natural predators"
+      ],
+      "prevention": ["Early planting", "Row covers", "Crop rotation"]
+    }
+  ],
+  "tomatoes": [
+    {
+      "name": "Early Blight",
+      "symptoms": ["Brown spots with concentric rings on lower leaves", "Yellow halo around spots", "Leaf yellowing"],
+      "causes": "Fungal disease, humidity, leaf wetness",
+      "treatment": [
+        "Remove lower infected leaves",
+        "Improve air circulation",
+        "Apply fungicide (chlorothalonil or mancozeb)",
+        "Mulch to prevent soil splash",
+        "Water at soil level only"
+      ],
+      "prevention": ["Stake plants", "Proper spacing", "Remove lower leaves as plant grows"]
+    },
+    {
+      "name": "Late Blight",
+      "symptoms": ["Water-soaked spots on leaves and stems", "White mold on leaf undersides", "Fruit decay"],
+      "causes": "Fungal disease, cool wet weather",
+      "treatment": [
+        "Remove infected plant parts immediately",
+        "Apply copper fungicide or chlorothalonil",
+        "Improve drainage and airflow",
+        "Reduce nitrogen fertilizer"
+      ],
+      "prevention": ["Disease-resistant varieties", "Good drainage", "Avoid overhead watering"]
+    },
+    {
+      "name": "Blossom End Rot",
+      "symptoms": ["Dark sunken spots on bottom of fruit", "Fruit becomes mushy"],
+      "causes": "Calcium deficiency due to inconsistent watering",
+      "treatment": [
+        "Maintain consistent soil moisture",
+        "Apply lime or calcium nitrate",
+        "Mulch to stabilize moisture",
+        "Avoid excessive nitrogen"
+      ],
+      "prevention": ["Even watering schedule", "Adequate calcium in soil", "Mulching"]
+    }
+  ],
+  "roses": [
+    {
+      "name": "Black Spot",
+      "symptoms": ["Black circular spots with yellow edges on leaves", "Premature leaf drop"],
+      "causes": "Fungal disease, wet foliage, poor air circulation",
+      "treatment": [
+        "Remove infected leaves immediately",
+        "Apply sulfur or rose fungicide",
+        "Improve air circulation",
+        "Water at base only, never on leaves",
+        "Clean up fallen leaves"
+      ],
+      "prevention": ["Good drainage", "Proper spacing", "Morning watering only"]
+    },
+    {
+      "name": "Powdery Mildew",
+      "symptoms": ["White powder coating on leaves and stems", "Distorted new growth", "Leaf curling"],
+      "causes": "Fungal disease, high humidity, poor airflow",
+      "treatment": [
+        "Apply sulfur dust or powdery mildew fungicide",
+        "Increase air circulation",
+        "Remove heavily affected canes",
+        "Avoid wetting foliage",
+        "Spray neem oil"
+      ],
+      "prevention": ["Proper spacing", "Good air flow", "Avoid overhead watering"]
+    },
+    {
+      "name": "Rosette Disease",
+      "symptoms": ["Stunted growth", "Dense branching", "Yellowing leaves", "Upright leaves"],
+      "causes": "Viral disease, transmitted by insects",
+      "treatment": [
+        "Remove and destroy infected plants",
+        "Control insect vectors (aphids, mites)",
+        "Sterilize pruning tools",
+        "No cure; prevention is key"
+      ],
+      "prevention": ["Disease-free rootstock", "Insect control", "Remove infected plants immediately"]
+    }
+  ]
+}
