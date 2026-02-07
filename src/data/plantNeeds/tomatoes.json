@@ -1,0 +1,41 @@
+{
+  "name": "Tomatoes",
+  "stages": [
+    {
+      "stage": "Seedling",
+      "duration_days": 21,
+      "water": { "frequency": "every 2 days", "amount": "10-15 mm" },
+      "temperature_c": { "min": 18, "max": 27 },
+      "irrigation_period": "Keep substrate moist; avoid waterlogging",
+      "fertilizers": "Starter feed with phosphorus",
+      "other": "Provide 6-8 hours sunlight; protect from strong winds"
+    },
+    {
+      "stage": "Vegetative",
+      "duration_days": 35,
+      "water": { "frequency": "every 2-3 days", "amount": "20-30 mm" },
+      "temperature_c": { "min": 18, "max": 30 },
+      "irrigation_period": "Deep watering and mulching recommended",
+      "fertilizers": "Higher nitrogen early (10-5-5)",
+      "other": "Prune suckers for indeterminate varieties"
+    },
+    {
+      "stage": "Flowering & Fruit Set",
+      "duration_days": 21,
+      "water": { "frequency": "every 3 days", "amount": "25-35 mm" },
+      "temperature_c": { "min": 20, "max": 28 },
+      "irrigation_period": "Consistent moisture to avoid blossom end rot",
+      "fertilizers": "Phosphorus and potassium for fruiting (5-10-10)",
+      "other": "Ensure pollination; stake or cage plants"
+    },
+    {
+      "stage": "Ripening",
+      "duration_days": 14,
+      "water": { "frequency": "every 4 days", "amount": "15-25 mm" },
+      "temperature_c": { "min": 18, "max": 26 },
+      "irrigation_period": "Reduce heavy nitrogen; keep watering steady",
+      "fertilizers": "Low nitrogen, potassium-rich feed",
+      "other": "Harvest as fruits ripen; watch for pests"
+    }
+  ]
+}
