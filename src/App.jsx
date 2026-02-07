@@ -8,22 +8,13 @@ import Weather from './components/Weather.jsx';
 import CropIdentifier from './components/CropIdentifier.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Header from './components/Header.jsx';
-import Login from './components/Login.jsx';
-import WeatherTest from './components/WeatherTest.jsx';
+import PlantAdvisorUI from './components/PlantAdvisorUI.jsx';
+import PlantNeeds from './components/PlantNeeds.jsx';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userLocation, setUserLocation] = useState({ lat: 0.3476, lng: 32.5825 }); // Kampala coordinates
   const [selectedPlant, setSelectedPlant] = useState(null);
-
-  const handleLogin = () => {
-    setIsLoggedIn(true);
-  };
-
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-  };
 
   const handleLocationUpdate = (newLocation) => {
     setUserLocation(newLocation);
@@ -48,6 +39,10 @@ function App() {
         return <Schedule userLocation={userLocation} />;
       case 'weather':
         return <Weather userLocation={userLocation} />;
+      case 'plant-advisor':
+        return <PlantAdvisorUI />;
+      case 'plant-needs':
+        return <PlantNeeds />;
       default:
         return <Dashboard 
           userLocation={userLocation} 
@@ -57,14 +52,9 @@ function App() {
     }
   };
 
-  if (!isLoggedIn) {
-    return <Login onLogin={handleLogin} />;
-  }
-
   return (
     <div className="app">
-      <WeatherTest />
-      <Header onLogout={handleLogout} />
+      <Header />
       <div className="main-content">
         <Sidebar currentPage={currentPage} onPageChange={setCurrentPage} />
         <main className="content-area">

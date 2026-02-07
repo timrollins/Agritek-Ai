@@ -1,6 +1,6 @@
-import PLANTS from './index';
-import diseases from './diseases.json';
-import weatherStress from './weatherStress.json';
+import PLANTS from '../data/plantNeeds/index';
+import diseases from '../data/plantNeeds/diseases.json';
+import weatherStress from '../data/plantNeeds/weatherStress.json';
 
 /**
  * PlantAdvisor - Agentic system that generates intelligent recommendations
@@ -115,7 +115,7 @@ class PlantAdvisor {
    * @returns {object} comprehensive recommendations
    */
   generateRecommendations(context = {}) {
-    const { weatherData, symptom, daysFromPlanting = 0, customInput } = context;
+    const { weatherData, symptom, daysFromPlanting = 0 } = context;
 
     const recommendations = {
       plantName: this.plant?.name || 'Unknown Plant',

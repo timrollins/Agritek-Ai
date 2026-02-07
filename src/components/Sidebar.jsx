@@ -9,6 +9,8 @@ function Sidebar({ currentPage, onPageChange }) {
     { id: 'crop-identifier', label: 'Crop Identifier', icon: '🌾' },
     { id: 'schedule', label: 'My Schedule', icon: '📅' },
     { id: 'weather', label: 'Weather', icon: '☀️' },
+    { id: 'plant-advisor', label: 'Plant Advisor', icon: '🤖' },
+    { id: 'plant-needs', label: 'Plant Needs', icon: '💧' },
   ];
 
   return (

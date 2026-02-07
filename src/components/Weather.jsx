@@ -99,7 +99,7 @@ function Weather({ userLocation }) {
 
     // return next 3 days (skip today's remainder if you prefer)
     return days.slice(0, 3);
-  ];
+  };
 
   const farmingRecommendations = [
     { condition: 'Rain > 60%', advice: 'Good day for planting and transplanting' },
