@@ -1,0 +1,32 @@
+{
+  "name": "Roses",
+  "stages": [
+    {
+      "stage": "Establishment",
+      "duration_days": 30,
+      "water": { "frequency": "every 2-3 days", "amount": "15-25 mm" },
+      "temperature_c": { "min": 15, "max": 24 },
+      "irrigation_period": "Keep rootzone moist; avoid wetting foliage",
+      "fertilizers": "Balanced feed at low strength",
+      "other": "Plant in well-draining soil; full sun 5-6 hours"
+    },
+    {
+      "stage": "Vegetative Growth",
+      "duration_days": 60,
+      "water": { "frequency": "every 3 days", "amount": "20-30 mm" },
+      "temperature_c": { "min": 15, "max": 26 },
+      "irrigation_period": "Mulch to retain moisture; avoid drought stress",
+      "fertilizers": "Higher nitrogen in early season",
+      "other": "Prune to shape and remove deadwood"
+    },
+    {
+      "stage": "Budding & Flowering",
+      "duration_days": 30,
+      "water": { "frequency": "every 4 days", "amount": "15-25 mm" },
+      "temperature_c": { "min": 16, "max": 24 },
+      "irrigation_period": "Consistent moisture leads to better blooms",
+      "fertilizers": "Higher phosphorus and potassium to support blooms",
+      "other": "Deadhead spent blooms; protect from pests"
+    }
+  ]
+}

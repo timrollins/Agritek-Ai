@@ -1,0 +1,41 @@
+{
+  "name": "Beans",
+  "stages": [
+    {
+      "stage": "Germination",
+      "duration_days": 7,
+      "water": { "frequency": "daily", "amount": "8-12 mm/day" },
+      "temperature_c": { "min": 20, "max": 30 },
+      "irrigation_period": "Keep soil consistently moist",
+      "fertilizers": "Light phosphorus at planting; no heavy nitrogen early",
+      "other": "Provide full sun (6+ hours); thin seedlings if crowded"
+    },
+    {
+      "stage": "Vegetative",
+      "duration_days": 30,
+      "water": { "frequency": "every 2-3 days", "amount": "15-25 mm" },
+      "temperature_c": { "min": 18, "max": 30 },
+      "irrigation_period": "Irrigate deeply every 2-3 days",
+      "fertilizers": "Balanced N-P-K (5-10-10) mid-vegetative",
+      "other": "Support climbing varieties; maintain good airflow"
+    },
+    {
+      "stage": "Flowering",
+      "duration_days": 14,
+      "water": { "frequency": "every 3 days", "amount": "15-20 mm" },
+      "temperature_c": { "min": 18, "max": 28 },
+      "irrigation_period": "Reduce stress before flowering; regular deep watering",
+      "fertilizers": "Low nitrogen, higher potassium for pod development",
+      "other": "Monitor for pests; ensure pollinators have access"
+    },
+    {
+      "stage": "Pod Filling",
+      "duration_days": 21,
+      "water": { "frequency": "every 3 days", "amount": "20-30 mm" },
+      "temperature_c": { "min": 18, "max": 28 },
+      "irrigation_period": "Consistent watering to avoid pod abortion",
+      "fertilizers": "Potassium-rich feed; avoid excess nitrogen",
+      "other": "Harvest when pods dry/mature depending on variety"
+    }
+  ]
+}
