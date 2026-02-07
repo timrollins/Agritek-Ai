@@ -36,3 +36,14 @@ export const getUserLocation = () => {
     );
   });
 };
+
+  // 5 day / 3 hour forecast endpoint
+  const FORECAST_URL = 'https://api.openweathermap.org/data/2.5/forecast';
+
+  export const getForecastByLocation = async (latitude, longitude) => {
+    const response = await fetch(`${FORECAST_URL}?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric`);
+    if (!response.ok) {
+      throw new Error('Failed to fetch forecast data');
+    }
+    return response.json();
+  };

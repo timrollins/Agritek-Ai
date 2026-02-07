@@ -1,7 +1,7 @@
 // components/Weather.js
 import React, { useState, useEffect } from 'react';
 import '../styles/Weather.css';
-import { getWeatherDataByLocation, getUserLocation } from '../api/weatherApi';
+import { getWeatherDataByLocation, getUserLocation, getForecastByLocation } from '../api/weatherApi';
 
 function Weather({ userLocation }) {
   const [forecastDays, setForecastDays] = useState(3);
@@ -9,6 +9,7 @@ function Weather({ userLocation }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [userCoords, setUserCoords] = useState(null);
+  const [forecastData, setForecastData] = useState(null);
 
   // Fetch weather on component mount
   useEffect(() => {
@@ -22,6 +23,13 @@ function Weather({ userLocation }) {
         // Fetch weather for that location
         const data = await getWeatherDataByLocation(location.latitude, location.longitude);
         setWeatherData(data);
+        // Fetch forecast for that location
+        try {
+          const forecast = await getForecastByLocation(location.latitude, location.longitude);
+          setForecastData(forecast);
+        } catch (fErr) {
+          console.warn('Could not fetch forecast:', fErr);
+        }
         setError(null);
       } catch (err) {
         setError(err.message);
@@ -55,13 +63,42 @@ function Weather({ userLocation }) {
   };
 
   const forecast = [
-    { day: 'Today', high: 28, low: 19, condition: '⛅', rain: '30%' },
-    { day: 'Tomorrow', high: 27, low: 18, condition: '🌧️', rain: '70%' },
-    { day: 'Day 3', high: 26, low: 18, condition: '🌧️', rain: '60%' },
-    { day: 'Day 4', high: 27, low: 19, condition: '⛅', rain: '40%' },
-    { day: 'Day 5', high: 28, low: 20, condition: '☀️', rain: '20%' },
-    { day: 'Day 6', high: 29, low: 20, condition: '☀️', rain: '10%' },
-    { day: 'Day 7', high: 28, low: 19, condition: '⛅', rain: '30%' },
+    // If forecastData is available, map it to daily summaries below
+  ];
+
+  // derive 3-day summary from forecastData (5-day / 3-hour list)
+  const derivedForecast = () => {
+    if (!forecastData || !forecastData.list) return [];
+    // group by date (YYYY-MM-DD)
+    const groups = {};
+    forecastData.list.forEach((item) => {
+      const date = new Date(item.dt * 1000).toISOString().slice(0, 10);
+      if (!groups[date]) groups[date] = [];
+      groups[date].push(item);
+    });
+
+    const days = Object.keys(groups).slice(0, 4).map((date) => {
+      const items = groups[date];
+      const temps = items.map(i => i.main.temp);
+      const min = Math.min(...temps);
+      const max = Math.max(...temps);
+      // pick most frequent weather description
+      const descCount = {};
+      items.forEach(i => {
+        const d = i.weather[0].description;
+        descCount[d] = (descCount[d] || 0) + 1;
+      });
+      const description = Object.entries(descCount).sort((a,b) => b[1]-a[1])[0][0];
+      return {
+        date,
+        min: Math.round(min),
+        max: Math.round(max),
+        description,
+      };
+    });
+
+    // return next 3 days (skip today's remainder if you prefer)
+    return days.slice(0, 3);
   ];
 
   const farmingRecommendations = [
@@ -96,6 +133,21 @@ function Weather({ userLocation }) {
           >
             7-Day Forecast
           </button>
+        </div>
+        {/* Render derived forecast if available */}
+        <div className="forecast-list">
+          {forecastData ? (
+            derivedForecast().map(day => (
+              <div key={day.date} className="forecast-day">
+                <strong>{day.date}</strong>
+                <div>{day.description}</div>
+                <div>High: {day.max}°C</div>
+                <div>Low: {day.min}°C</div>
+              </div>
+            ))
+          ) : (
+            <p>No forecast available</p>
+          )}
         </div>
       </div>
 
